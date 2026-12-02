@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Slip Tracker – weekly profit &amp; loss</title>
+<meta name="description" content="Daily betting-slip results tracked in 7-day weeks (ZAR, R25 per slip).">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <div>
+      <h1>Slip Tracker</h1>
+      <p class="sub">7-day weeks from Tue 1 Dec 2026 &middot; R25 per slip &middot; ZAR</p>
+    </div>
+    <div class="ctrl">
+      <label for="weekSel">Week</label>
+      <select id="weekSel"></select>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <noscript><p class="note">This report needs JavaScript enabled.</p></noscript>
+  <div id="loadErr" class="note warn" hidden></div>
+
+  <section aria-labelledby="wkTitle">
+    <div class="sec-head">
+      <h2 id="wkTitle">Week</h2>
+      <span id="badge" class="badge">–</span>
+    </div>
+    <div id="wkRange" class="muted"></div>
+    <div id="cards" class="cards"></div>
+  </section>
+
+  <section>
+    <h2>Cumulative profit / loss</h2>
+    <div class="panel">
+      <div id="chart" class="chart" role="img" aria-label="Cumulative profit chart"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Days</h2>
+    <div class="panel tbl-wrap">
+      <table id="dayTbl">
+        <thead><tr><th>Day</th><th>Status</th><th class="n">Staked</th><th class="n">Returned</th><th class="n">Profit</th><th class="n">ROI</th><th class="n">Legs</th><th class="n">Cumulative</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="muted small">Click a reported day to see its slips and legs.</p>
+  </section>
+
+  <section id="detail" hidden>
+    <div class="sec-head"><h2 id="dTitle">Day detail</h2><span id="dBadge" class="badge">–</span></div>
+    <div id="dStatus" class="note"></div>
+    <div id="dCards" class="cards small"></div>
+
+    <h3>Slips</h3>
+    <div class="filters" id="slipFilters" role="group" aria-label="Filter slips">
+      <button data-f="all" class="on">All</button>
+      <button data-f="counted">Counted in total</button>
+      <button data-f="won">Won</button>
+      <button data-f="lost">Lost</button>
+    </div>
+    <div class="panel tbl-wrap">
+      <table id="slipTbl">
+        <thead><tr><th>ID</th><th>Slip</th><th class="n">Legs</th><th class="n">Odds</th><th>Result</th><th class="n">Stake</th><th class="n">Return</th><th class="n">Profit</th><th>In total?</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="muted small">Only slips marked “Counted” are in the day total. The rest are for comparison.</p>
+
+    <h3>18 singles (comparison, not in day total)</h3>
+    <div id="singles" class="cards small"></div>
+
+    <h3>Legs</h3>
+    <div class="filters" id="legFilters" role="group" aria-label="Filter legs">
+      <button data-f="all" class="on">All</button>
+      <button data-f="won">Won</button>
+      <button data-f="lost">Lost</button>
+      <input id="legSearch" type="search" placeholder="Search match or pick…" aria-label="Search legs">
+    </div>
+    <div class="panel tbl-wrap">
+      <table id="legTbl">
+        <thead><tr><th>ID</th><th>Match</th><th>Market</th><th>Pick</th><th class="n">Odds</th><th>Result</th><th>Score</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div id="hind" class="note"></div>
+  </section>
+
+  <section>
+    <h2>All-time summary</h2>
+    <div id="allCards" class="cards"></div>
+    <div class="panel tbl-wrap">
+      <table id="weekTbl">
+        <thead><tr><th>Week</th><th>Dates</th><th class="n">Days</th><th class="n">Staked</th><th class="n">Returned</th><th class="n">Profit</th><th class="n">ROI</th><th>Result</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p id="foot" class="muted small"></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
