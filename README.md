@@ -1,4 +1,4 @@
-# Slip Tracker to Chankura
+# Chankura
 
 Static report (HTML/CSS/JS, no build, no external dependencies) of daily betting-slip results in 7-day weeks.
 Week 1 = Tue 1 Dec 2026 to Mon 7 Dec 2026; week = days since 2026-12-01 // 7 + 1.
